@@ -1,0 +1,87 @@
+Smack 4.1 (Current Development Stage: Alpha)
+============================================
+
+Note: Smack 4.1 is currently in a Alpha development stage! Expect dragons and bugs!
+ 
+Smack 4.1 is the upcoming version of Smack that is currently under development. Release hightlights include support for XEP-198: Stream Management (New Feature-- In Progress: Unresolved SMACK-333) and native support for Android. Smack 4.1 obsoletes and is the legitimate successor of aSmack.
+ 
+Stream Management (XEP-198)
+---------------------------
+
+Stream Management is disabled per default in Smack 4.1. You can set it to enabled with XMPPTCPConnection.setUseStreamManagement(true).
+ 
+More about XEP-198
+[XEP-0198: Stream Management](http://xmpp.org/extensions/xep-0198.html) - the specification
+[XEP-0198: Stream Management - why do we need it?](http://op-co.de/blog/posts/XEP-0198/)
+ 
+API Changes
+-----------
+
+- XMPPConnection is now an interface. Use either AbstractXMPPConnection or one of its subclasses as static type when declaring the connection
+- SASL authentication was reworked, if you use custom SASL mechanisms then you may have to adopt your code
+- StringUtils is no to be found as XmppStringUtils in jxmpp-core (which Smack 4.1 automatically pulls in). The method names changed a bit, e.g. parseName became parseLocalpart and so on.
+ 
+Including Smack 4.1
+===================
+
+Compared to Smack 4.0, Smack 4.1 provides two artifacts that you can refer to when including Smack in your project. Those artifacts will automatically pull in all other required dependencies.
+
+Projects that target a JVM supporting Java7
+-------------------------------------------
+
+### With Gradle
+
+```
+repositories {
+  maven {
+    url 'https://oss.sonatype.org/content/repositories/snapshots'
+  }
+  mavenCentral()
+}
+dependencies {
+   compile "org.igniterealtime.smack:smack-java7:4.1.0-alpha1-SNAPSHOT"
+}
+```
+
+Projects that target Android
+----------------------------
+
+### With Gradle
+
+```
+repositories {
+  maven {
+    url 'https://oss.sonatype.org/content/repositories/snapshots'
+  }
+  mavenCentral()
+}
+dependencies {
+  compile "org.igniterealtime.smack:smack-android:4.1.0-alpha1-SNAPSHOT"
+}
+```
+
+With Ant
+--------
+
+We recommend using the [MavenToAndroidAnt Python3](https://github.com/Flowdalic/MavenToAndroidAnt) script to fetch the required artifacts from maven central. Use the following artifact definition file
+
+```
+org.igniterealtime.smack,smack-android,4.1.0-alpha1-SNAPSHOT,1357B01865B2503C184 53D208CAC2A9678548E35
+org.igniterealtime.smack,smack-core,4.1.0-alpha1-SNAPSHOT,1357B01865B2503C18453D 208CAC2A9678548E35
+org.igniterealtime.smack,smack-tcp,4.1.0-alpha1-SNAPSHOT,1357B01865B2503C18453D2 08CAC2A9678548E35
+org.igniterealtime.smack,smack-extensions,4.1.0-alpha1-SNAPSHOT,1357B01865B2503C 18453D208CAC2A9678548E35
+org.igniterealtime.smack,smack-experimental,4.1.0-alpha1-SNAPSHOT,1357B01865B250 3C18453D208CAC2A9678548E35
+org.igniterealtime.smack,smack-resolver-minidns,4.1.0-alpha1-SNAPSHOT,1357B01865 B2503C18453D208CAC2A9678548E35
+org.igniterealtime.smack,smack-sasl-provided,4.1.0-alpha1-SNAPSHOT,1357B01865B25 03C18453D208CAC2A9678548E35
+org.jxmpp,jxmpp-core,0.3.0-SNAPSHOT,1357B01865B2503C18453D208CAC2A9678548E35
+org.jxmpp,jxmpp-util-cache,0.3.0-SNAPSHOT,1357B01865B2503C18453D208CAC2A9678548E 35
+de.measite.minidns,minidns,0.1.1,4677EF84C286721DA33C09C98D2028BA8AF1E192
+```
+ 
+and save it as `artifacts.csv`. Now run
+
+```
+getMavenArtifacts -f artifacts.csv -p <projectdir>
+```
+ 
+to let the script download and install the artifacts into your Android Ant project.
