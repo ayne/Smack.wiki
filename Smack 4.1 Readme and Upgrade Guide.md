@@ -11,8 +11,9 @@ Stream Management (XEP-198)
 Stream Management is disabled per default in Smack 4.1. You can set it to enabled with XMPPTCPConnection.setUseStreamManagement(true).
  
 More about XEP-198
-[XEP-0198: Stream Management](http://xmpp.org/extensions/xep-0198.html) - the specification
-[XEP-0198: Stream Management - why do we need it?](http://op-co.de/blog/posts/XEP-0198/)
+
+- [XEP-0198: Stream Management](http://xmpp.org/extensions/xep-0198.html) - the specification
+- [XEP-0198: Stream Management - why do we need it?](http://op-co.de/blog/posts/XEP-0198/)
  
 API Changes
 -----------
