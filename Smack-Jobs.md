@@ -4,7 +4,7 @@ Jobs tagged with "GSOC" are potential Google Summer of Code Projects (of course,
 
 
 Check for changelog entry
-=========================
+-------------------------
 **Difficulty**: easy
 **Tags**: Gradle
 
@@ -13,7 +13,7 @@ This should help prevent releases without a changelog entry.
 
 
 Apply Builder Pattern to ConnectionConfiguration
-================================================
+------------------------------------------------
 **Difficulty**: easy
 **Tags**: Java, Design Patterns
 
@@ -21,7 +21,7 @@ Once constructed ConnectionConfiguration should be immutable.
 The Builder Pattern, which is already used in BOSHConnectionConfiguration achieves that.
 
 Implement Jinge Filetransfer
-============================
+----------------------------
 **Difficulty**: hard
 **Tags**: Java, Jingle, GSOC
 
@@ -34,19 +34,19 @@ The Jingle specificiation was designed with that in mind.
 
 
 Change API to use TimeUnit instead of long
-==========================================
+------------------------------------------
 **Difficulty**: easy
 **Tags**: Java
 
 
 Make EntityCapsManager evaluate the server's reported caps node
-===============================================================
+---------------------------------------------------------------
 **Difficulty**: easy
 **Tags**: Java
 
 
 Rework ReconnectionManager
-==========================
+--------------------------
 **Difficulty**: medium
 **Tags**: Java
 
@@ -56,7 +56,7 @@ Are you able to fix them and provide a reliable ReconnectionManager for Smack?
 
 
 Create sample Android App
-=========================
+-------------------------
 **Difficulty**: medium
 **Tags**: Java, Android
 
@@ -65,7 +65,7 @@ Create a sample Android App to show how Smack can be used on Android.
 
 
 Create minimal libidn alternative
-=================================
+---------------------------------
 **Difficulty**: medium
 **Tags**: Java, Android
 
@@ -74,7 +74,7 @@ But sadly its usage of `Arrays.binarySearch()` make it not suitable for Android 
 Provide a XMPP focused alternative to libidn that runs on Android 8 (Smacks minimal Android API level).
 
 Create XMPPWebSocketConnection
-==============================
+------------------------------
 **Difficulty**: hard
 **Tags**: Java, Android, WebSocket, GSOC
 
@@ -82,7 +82,7 @@ BOSH was yesterday, the future is WebSocket.
 
 
 Implement SCRAM-SHA1
-====================
+--------------------
 **Difficulty**: medium
 **Tags**: Java, Android
 
@@ -91,7 +91,7 @@ I've heard it much easier to implement correct then DIGEST-MD5, so why not give 
 
 
 Implement a java.util.log (JUL) Smack Debugger
-==============================================
+----------------------------------------------
 **Difficulty**: easy
 **Tags**: Java, Android
 
@@ -100,7 +100,7 @@ As further plus the JUL debugger would be useable on nearly every standard Java 
 
 
 Implement XEP-0080: User Location
-=================================
+---------------------------------
 **Difficulty**: easy
 **Tags**: Java, Android
 
