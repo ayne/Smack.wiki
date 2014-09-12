@@ -21,6 +21,7 @@ API Changes
 - XMPPConnection is now an interface. Use either AbstractXMPPConnection or one of its subclasses as static type when declaring the connection
 - SASL authentication was reworked, if you use custom SASL mechanisms then you may have to adopt your code
 - StringUtils is no to be found as XmppStringUtils in jxmpp-core (which Smack 4.1 automatically pulls in). The method names changed a bit, e.g. parseName became parseLocalpart and so on.
+- AccountManager is now in smackx, since its specification is no longer part of the XMPP RFC(s), but instead a XEP. Use `find . -type f -name '*.java' |xargs sed -i 's/import org.jivesoftware.smack.AccountManager;/import org.jivesoftware.smackx.iqregister.AccountManager;/'` to change your source code accordingly.
  
 Including Smack 4.1
 ===================
