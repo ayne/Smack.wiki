@@ -26,14 +26,15 @@ API Changes
 Including Smack 4.1
 ===================
 
-Compared to Smack 4.0, Smack 4.1 provides two artifacts that you can refer to when including Smack in your project. Those artifacts will automatically pull in all other required dependencies.
+Compared to Smack 4.0, Smack 4.1 provides two artifacts as entry points that you can refer to when including Smack in your project. **A typical Smack setup may also want to addtional declare dependencies on smack-tcp, smack-extensions and smack-experimental**
+
 
 Projects that target a JVM supporting Java7
 -------------------------------------------
 
 ### With Gradle
 
-```
+```groovy
 repositories {
   maven {
     url 'https://oss.sonatype.org/content/repositories/snapshots'
@@ -42,6 +43,10 @@ repositories {
 }
 dependencies {
    compile "org.igniterealtime.smack:smack-java7:4.1.0-alpha1"
+   // Optional for XMPPTCPConnection
+   compile "org.igniterealtime.smack:smack-tcp:4.1.0-alpha1"
+   // Optional for XMPP extensions support
+   compile "org.igniterealtime.smack:smack-extensions:4.1.0-alpha1"
 }
 ```
 
@@ -50,7 +55,7 @@ Projects that target Android
 
 ### With Gradle
 
-```
+```groovy
 repositories {
   maven {
     url 'https://oss.sonatype.org/content/repositories/snapshots'
@@ -59,6 +64,10 @@ repositories {
 }
 dependencies {
   compile "org.igniterealtime.smack:smack-android:4.1.0-alpha1"
+  // Optional for XMPPTCPConnection
+  compile "org.igniterealtime.smack:smack-tcp:4.1.0-alpha1"
+  // Optional for XMPP extensions support
+  compile "org.igniterealtime.smack:smack-extensions:4.1.0-alpha1"
 }
 ```
 
