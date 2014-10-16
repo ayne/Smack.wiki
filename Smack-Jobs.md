@@ -105,3 +105,11 @@ Implement XEP-0080: User Location
 **Tags**: Java, Android
 
 Implement Packets, Providers and Managers for org.jivesoftware.smackx.geoloc
+
+
+Improve DiscoverInfo.Identity handling
+--------------------------------------
+**Difficulty**: medium
+**Tags**: Java, API design
+
+Most APIs in Smack return `List<Identity>` and then iterate over this list in order to find a certain identity. It would to great to have a method like `boolean hasIdentity(String category, String type)` and `List<Identity> getIdentities(String category, string type)` using some sort of fast lookup mechanism.
