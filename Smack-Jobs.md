@@ -2,6 +2,12 @@ This is a list of open Jobs for Smack.
 If you are interested in helping open source development by taking one of these Jobs contact us in #smack (Freenode, IRC).
 Jobs tagged with "GSOC" are potential Google Summer of Code Projects (of course, only if we are accepted).
 
+Create XMPPWebSocketConnection
+------------------------------
+**Difficulty**: hard
+**Tags**: Java, Android, WebSocket, GSOC
+
+BOSH was yesterday, the future is [WebSocket (RFC 7395)](https://www.rfc-editor.org/rfc/rfc7395.txt).
 
 Check for changelog entry
 -------------------------
@@ -45,16 +51,6 @@ Make EntityCapsManager evaluate the server's reported caps node
 **Tags**: Java
 
 
-Rework ReconnectionManager
---------------------------
-**Difficulty**: medium
-**Tags**: Java
-
-ReconnectionManager is an essential part of a good XMPP client library.
-The current implementation has some flaws.
-Are you able to fix them and provide a reliable ReconnectionManager for Smack?
-
-
 Create sample Android App
 -------------------------
 **Difficulty**: medium
@@ -72,13 +68,6 @@ Create minimal libidn alternative
 libidn provides XMPP profile for stringprep and nameprep.
 But sadly its usage of `Arrays.binarySearch()` make it not suitable for Android API < 9.
 Provide a XMPP focused alternative to libidn that runs on Android 8 (Smacks minimal Android API level).
-
-Create XMPPWebSocketConnection
-------------------------------
-**Difficulty**: hard
-**Tags**: Java, Android, WebSocket, GSOC
-
-BOSH was yesterday, the future is WebSocket.
 
 
 Implement SCRAM-SHA1
