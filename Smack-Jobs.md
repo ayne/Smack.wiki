@@ -9,6 +9,26 @@ Create XMPPWebSocketConnection
 
 BOSH was yesterday, the future is [WebSocket (RFC 7395)](https://www.rfc-editor.org/rfc/rfc7395.txt).
 
+
+Improve/Rewrite PubSub and PEP implementation
+---------------------------------------------
+**Difficulty**: hard
+**Tags**: Java, PubSub, GSOC
+
+Currently PubSub and PEP don't share any code, as they where written indepently from each other.
+But since PEP is a subset of PubSub, it should use Smack's PubSub API ([SMACK-416](https://igniterealtime.org/issues/browse/SMACK-416)).
+
+
+Make StreamElements classes and PacketExtensions immutable
+----------------------------------------------------------
+**Difficulty**: hard
+**Tags**: Java, Design Patterns, GSOC
+
+StreamElement classes and PacketExtensions should be immutable.
+This allows the XML String representation of such to be cached.
+Note that it should be still possible to add/remove PacketExtensions to Packets, which should cause the cache to get invalidated.
+
+
 Check for changelog entry
 -------------------------
 **Difficulty**: easy
@@ -25,6 +45,7 @@ Apply Builder Pattern to ConnectionConfiguration
 
 Once constructed ConnectionConfiguration should be immutable.
 The Builder Pattern, which is already used in BOSHConnectionConfiguration achieves that.
+
 
 Implement Jinge Filetransfer
 ----------------------------
@@ -70,15 +91,6 @@ But sadly its usage of `Arrays.binarySearch()` make it not suitable for Android 
 Provide a XMPP focused alternative to libidn that runs on Android 8 (Smacks minimal Android API level).
 
 
-Implement SCRAM-SHA1
---------------------
-**Difficulty**: medium
-**Tags**: Java, Android
-
-SCRAM-SHA1(-PLUS) support is still missing in Smack.
-I've heard it much easier to implement correct then DIGEST-MD5, so why not give it a try?
-
-
 Implement a java.util.log (JUL) Smack Debugger
 ----------------------------------------------
 **Difficulty**: easy
@@ -95,10 +107,4 @@ Implement XEP-0080: User Location
 
 Implement Packets, Providers and Managers for org.jivesoftware.smackx.geoloc
 
-
-Improve DiscoverInfo.Identity handling
---------------------------------------
-**Difficulty**: medium
-**Tags**: Java, API design
-
-Most APIs in Smack return `List<Identity>` and then iterate over this list in order to find a certain identity. It would to great to have a method like `boolean hasIdentity(String category, String type)` and `List<Identity> getIdentities(String category, string type)` using some sort of fast lookup mechanism.
+https://igniterealtime.org/issues/browse/SMACK-610
