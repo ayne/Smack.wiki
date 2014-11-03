@@ -14,7 +14,7 @@ Changes from Smack 3.4 to 4.0
 `find -type f -name "*.java" |xargs sed -i 's;smackx.packet.VCard;smackx.vcardtemp.packet.VCard;'`
 - The keep-alive mechanism is now provided by PingManager and moved from core to extensions.
 - PrivacyList: toString has been reanmed to getName
--You have to call Chat.close() before you drop all references to the Chat instance, or you will be leaking the Chat object until the ChatManager instance is gc'ed.
+- You have to call Chat.close() before you drop all references to the Chat instance, or you will be leaking the Chat object until the ChatManager instance is gc'ed.
 - ServerTrustManager has been removed, if you want to use XMPP over SSL you may need to provide your own SSLContext to ConnectionConfiguration
 - Packet.setProperty() and co where moved out of smack-core into smack-extensions and the API is can now be found under org.jivesoftware.smackx.jiveproperties.
 - `Connection.getAccountManager()` is now `AccountManager.getInstance(XMPPConnection)`
