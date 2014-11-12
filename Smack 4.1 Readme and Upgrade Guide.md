@@ -73,21 +73,20 @@ repositories {
 }
 ```
 
+#### Smack configuration with smack-extensions for XMPP over TCP
+
+```groovy
+dependencies {
+  compile "org.igniterealtime.smack:smack-android-extensions:4.1.0-alpha5"
+  compile "org.igniterealtime.smack:smack-tcp:4.1.0-alpha5"
+}
+```
 
 #### Minimal Smack configuration for XMPP over TCP
 
 ```groovy
 dependencies {
   compile "org.igniterealtime.smack:smack-android:4.1.0-alpha5"
-  compile "org.igniterealtime.smack:smack-tcp:4.1.0-alpha5"
-}
-```
-
-#### Smack configuration with smack-extensions for XMPP over TCP
-
-```groovy
-dependencies {
-  compile "org.igniterealtime.smack:smack-android-extensions:4.1.0-alpha5"
   compile "org.igniterealtime.smack:smack-tcp:4.1.0-alpha5"
 }
 ```
