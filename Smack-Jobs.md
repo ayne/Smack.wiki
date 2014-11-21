@@ -38,13 +38,13 @@ Gradle should check if a changelog entry exists for release builds.
 This should help prevent releases without a changelog entry.
 
 
-Apply Builder Pattern to ConnectionConfiguration
+Improve SmackDebugger
 ------------------------------------------------
-**Difficulty**: easy
-**Tags**: Java, Design Patterns
+**Difficulty**: medium
+**Tags**: Java
 
-Once constructed ConnectionConfiguration should be immutable.
-The Builder Pattern, which is already used in BOSHConnectionConfiguration achieves that.
+The SmackDebugger interface consists of many unused legacy methods, that should get removed.
+The overall process how a debugger is hooked into a XMPP connection could be possible simplified.
 
 
 Implement Jinge Filetransfer
