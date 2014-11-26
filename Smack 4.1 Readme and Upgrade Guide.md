@@ -51,6 +51,26 @@ dependencies {
 }
 ```
 
+### With Maven
+
+```xml
+<dependency>
+        <groupId>org.igniterealtime.smack</groupId>
+        <artifactId>smack-java7</artifactId>
+        <version>4.1.0-alpha5</version>
+</dependency>
+<dependency>
+        <groupId>org.igniterealtime.smack</groupId>
+        <artifactId>smack-tcp</artifactId>
+        <version>4.1.0-alpha5</version>
+</dependency>
+<dependency>
+        <groupId>org.igniterealtime.smack</groupId>
+        <artifactId>smack-extensions</artifactId>
+        <version>4.1.0-alpha5</version>
+</dependency>
+```
+
 ### With Ivy
 
 ```xml
