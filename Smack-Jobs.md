@@ -2,13 +2,24 @@ This is a list of open Jobs for Smack.
 If you are interested in helping open source development by taking one of these Jobs contact us in #smack (Freenode, IRC).
 Jobs tagged with "GSOC" are potential Google Summer of Code Projects (of course, only if we are accepted).
 
+Create XMPPLLConnection for Serverless (Link-Local) Messaging (XEP-174)
+-------------------------------------------------------
+**Difficulty**: hard
+**Tags**: Java, Non-blocking IO, Android, GSOC
+
+Since 2009 there exists a patchset the adds link-local messaging support to Smack. Unfortunately the patch design is no longer compatible with recent Smack versions and thorough examination has shown that it needs major rewriting in order to fulfil the requirements for inclusion in the 'master' branch.
+Also Smack's abstraction regarding Connection code, in particular regarding parsing, is not (yet) perfect. It is possible that some code from smack-tcp could be useful for smack-serverless to.
+And since serverless messaging means that every participant needs to establish a (TCP) connection to every other entity it wishes to communicate with, smack-serverless should probably make use of java.nio. Or do you want to create thread for every connection? :)
+
+Serverless Messaging is also a often request feature from users using Smack on Android, so the code has to be Android compatible (and this includes jmdns).
+
+
 Create XMPPWebSocketConnection
 ------------------------------
 **Difficulty**: hard
 **Tags**: Java, Android, WebSocket, GSOC
 
 BOSH was yesterday, the future is [WebSocket (RFC 7395)](https://www.rfc-editor.org/rfc/rfc7395.txt).
-
 
 Improve/Rewrite PubSub and PEP implementation
 ---------------------------------------------
