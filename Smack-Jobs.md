@@ -91,15 +91,6 @@ But sadly its usage of `Arrays.binarySearch()` make it not suitable for Android 
 Provide a XMPP focused alternative to libidn that runs on Android 8 (Smacks minimal Android API level).
 
 
-Implement a java.util.log (JUL) Smack Debugger
-----------------------------------------------
-**Difficulty**: easy
-**Tags**: Java, Android
-
-We could drop the AndroidDebugger, if Smack would provide a java.util.log debugger.
-As further plus the JUL debugger would be useable on nearly every standard Java runtime.
-
-
 Implement XEP-0080: User Location
 ---------------------------------
 **Difficulty**: easy
