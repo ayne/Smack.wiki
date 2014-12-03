@@ -13,6 +13,8 @@ And since serverless messaging means that every participant needs to establish a
 
 Serverless Messaging is also a often request feature from users using Smack on Android, so the code has to be Android compatible (and this includes jmdns).
 
+There is already some work done regarding serverless messaging: https://github.com/igniterealtime/Smack/pull/25
+
 
 Create XMPPWebSocketConnection
 ------------------------------
