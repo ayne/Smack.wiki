@@ -14,7 +14,7 @@ Android API Level 19
 --------------------
 Branch: `android19`
 
-- Added java.lang.AutoCloseable (Java7 feature), needed for try-with-resources
+- Added java.lang.AutoCloseable (Java7 feature), needed for try-with-resources. Experiments show that a few LOCs could be saved by using tyr-with-resources and making `PacketCollector implement AutoCloseable` (see `android19` branch)
 
 Java 8
 ------
