@@ -31,7 +31,14 @@ Improve/Rewrite PubSub and PEP implementation
 Currently PubSub and PEP don't share any code, as they where written indepently from each other.
 But since PEP is a subset of PubSub, it should use Smack's PubSub API ([SMACK-416](https://igniterealtime.org/issues/browse/SMACK-416)).
 
+Resurrect the integration tests
+-------------------------------
+**Difficulty**: hard
+**Tags**: Java, XMPP Server, Integration Test, GSOC
 
+Smack has had integration tests since the beginning. Sadly the state of the integration tests deteriorated over the time, to a point where they had to be "disabled". Their code still exists in the `integration-test` folder, but is likely not compatible with Smack 4.
+Your task is to resurrect the integration tests with a sane, possible embedded, test environment. For example Apache Camel uses Vysper, a Java based XMPP server, for their integration tests. But other solutions are conceivable. Prosody is an interesting candidate, because it does support Stream Management (XEP-198). An ideal solution would create an smack-integration-test subproject, that defines test cases are performed against an XMPP server.
+ 
 Make StreamElements classes and PacketExtensions immutable
 ----------------------------------------------------------
 **Difficulty**: hard
@@ -40,7 +47,29 @@ Make StreamElements classes and PacketExtensions immutable
 StreamElement classes and PacketExtensions should be immutable.
 This allows the XML String representation of such to be cached.
 Note that it should be still possible to add/remove PacketExtensions to Packets, which should cause the cache to get invalidated.
+Alternatively: Try to be as immutable as possible.
 
+Basically the code would look something like this
+
+```java
+private final volatile CharSequence xmlCache;
+
+protected void invalidateCache() {
+    xmlCache = null;
+}
+
+public CharSequence toXML() {
+   if (xmlCache != null) {
+       return xmlCache;
+   }
+   // Do whatever was done before to create the xml char sequence
+}
+
+public setFoo(Foo foo) {
+    invalidateCache();
+    this.foo = foo;
+}
+```
 
 Check for changelog entry
 -------------------------
