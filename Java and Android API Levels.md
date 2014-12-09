@@ -7,13 +7,16 @@ Smack currently requires at least the following API levels:
 
 **Android API Level**: 8
 
-API Level 19
-============
+Potential relevant features of higher API levels
+================================================
+
+Android API Level 19
+--------------------
 Branch: `android19`
 
-- Added java.lang.AutoCloseable, needed for try-with-resources
+- Added java.lang.AutoCloseable (Java7 feature), needed for try-with-resources
 
 Java 8
-======
+------
 
 - [Default Methods](https://docs.oracle.com/javase/tutorial/java/IandI/defaultmethods.html), would make e.g. AbstractConnectionListener unnecessary.
