@@ -52,6 +52,7 @@ Alternatively: Try to be as immutable as possible.
 Basically the code would look something like this
 
 ```java
+// Open question: impact and implications of using volatile
 private final volatile CharSequence xmlCache;
 
 protected void invalidateCache() {
@@ -67,6 +68,9 @@ public CharSequence toXML() {
        return xmlCache;
    }
    // Do whatever was done before to create the xml char sequence
+   CharSequence xml = ...
+   xmlCache = xml;
+   return xml;
 }
 
 public setFoo(Foo foo) {
@@ -74,6 +78,12 @@ public setFoo(Foo foo) {
     this.foo = foo;
 }
 ```
+
+While the task looks easy at first, there are a bunch of open questions that need to be answered by doing some research and evaluation. Those include:
+- volatile or not?
+- if volatile, best handling?
+- how to avoid changing the instance without invalidating the cache? (perfect solution: builder pattern, but maybe to much effort)
+- how to ensure that changing the instance invalidates the cache? (e.g. by using unit tests with reflection?)
 
 Check for changelog entry
 -------------------------
