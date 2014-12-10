@@ -55,7 +55,11 @@ Basically the code would look something like this
 private final volatile CharSequence xmlCache;
 
 protected void invalidateCache() {
-    xmlCache = null;
+    // Open question: Does this optimization, that tries to avoid an unnecessary volatile write by
+    // performing a read first , really improve performance?
+    if (xmlCache != null) {
+        xmlCache = null;
+    }
 }
 
 public CharSequence toXML() {
