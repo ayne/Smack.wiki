@@ -16,12 +16,25 @@ Serverless Messaging is also a often request feature from users using Smack on A
 There is already some work done regarding serverless messaging: https://github.com/igniterealtime/Smack/pull/25
 
 
+Implement Jinge Filetransfer
+----------------------------
+**Difficulty**: hard
+**Tags**: Java, Jingle, GSOC
+
+Jingle Filetransfer provides many advantages over legacy XMPP SI filetransfer.
+Especially there is a defined fallback path to IBB.
+This should make those filetransfers very reliable.
+
+Note that as much code as possible should be re-used (e.g. from the already existing SOCKS5 and IBB implementation).
+The Jingle specification was designed with that in mind.
+
 Create XMPPWebSocketConnection
 ------------------------------
 **Difficulty**: hard
 **Tags**: Java, Android, WebSocket, GSOC
 
 BOSH was yesterday, the future is [WebSocket (RFC 7395)](https://www.rfc-editor.org/rfc/rfc7395.txt).
+
 
 Improve/Rewrite PubSub and PEP implementation
 ---------------------------------------------
@@ -31,6 +44,7 @@ Improve/Rewrite PubSub and PEP implementation
 Currently PubSub and PEP don't share any code, as they where written indepently from each other.
 But since PEP is a subset of PubSub, it should use Smack's PubSub API ([SMACK-416](https://igniterealtime.org/issues/browse/SMACK-416)).
 
+
 Resurrect the integration tests
 -------------------------------
 **Difficulty**: hard
@@ -39,6 +53,7 @@ Resurrect the integration tests
 Smack has had integration tests since the beginning. Sadly the state of the integration tests deteriorated over the time, to a point where they had to be "disabled". Their code still exists in the `integration-test` folder, but is likely not compatible with Smack 4.
 Your task is to resurrect the integration tests with a sane, possible embedded, test environment. For example Apache Camel uses Vysper, a Java based XMPP server, for their integration tests. But other solutions are conceivable. Prosody is an interesting candidate, because it does support Stream Management (XEP-198). An ideal solution would create an smack-integration-test subproject, that defines test cases are performed against an XMPP server.
  
+
 Make StreamElements classes and PacketExtensions immutable
 ----------------------------------------------------------
 **Difficulty**: hard
@@ -101,19 +116,6 @@ Improve SmackDebugger
 
 The SmackDebugger interface consists of many unused legacy methods, that should get removed.
 The overall process how a debugger is hooked into a XMPP connection could be possible simplified.
-
-
-Implement Jinge Filetransfer
-----------------------------
-**Difficulty**: hard
-**Tags**: Java, Jingle, GSOC
-
-Jingle Filetransfer provides many advantages over legacy XMPP SI filetransfer.
-Especially there is a defined fallback path to IBB.
-This should make those filetransfers very reliable.
-
-Note that as much code as possible should be re-used (e.g. from the already existing SOCKS5 and IBB implementation).
-The Jingle specificiation was designed with that in mind.
 
 
 Change API to use TimeUnit instead of long
