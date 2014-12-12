@@ -100,13 +100,15 @@ While the task looks easy at first, there are a bunch of open questions that nee
 - how to avoid changing the instance without invalidating the cache? (perfect solution: builder pattern, but maybe to much effort)
 - how to ensure that changing the instance invalidates the cache? (e.g. by using unit tests with reflection?)
 
-Check for changelog entry
--------------------------
+Check for changelog entry and snapshot dependencies
+---------------------------------------------------
 **Difficulty**: easy
 **Tags**: Gradle
 
 Gradle should check if a changelog entry exists for release builds.
 This should help prevent releases without a changelog entry.
+Furthermore release builds should not have dependencies on alpha, beta, snapshot, etc. artifacts.
+Maybe Gradle's [Component Selection Rules](http://www.gradle.org/docs/2.2/release-notes#component-selection-rules) can be used for that.
 
 
 Improve SmackDebugger
