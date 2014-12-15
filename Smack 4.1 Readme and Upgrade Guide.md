@@ -3,7 +3,7 @@ Smack 4.1 (Current Development Stage: Alpha)
 
 Note: Smack 4.1 is currently in a Alpha development stage! Expect dragons and bugs!
  
-Smack 4.1 is the upcoming version of Smack that is currently under development. Release hightlights include support for **XEP-198: Stream Management** ([SMACK-333](https://igniterealtime.org/issues/browse/SMACK-333)) and **native support for Android**. Smack 4.1 obsoletes and is the legitimate successor of aSmack.
+Smack 4.1 is the upcoming version of Smack that is currently under development. Release highlights include support for **XEP-198: Stream Management** ([SMACK-333](https://igniterealtime.org/issues/browse/SMACK-333)) and **native support for Android**. Smack 4.1 obsoletes and is the legitimate successor of aSmack.
  
 Stream Management (XEP-198)
 ---------------------------
@@ -27,7 +27,7 @@ API Changes
 Including Smack 4.1
 ===================
 
-Compared to Smack 4.0, Smack 4.1 provides two artifacts as entry points that you can refer to when including Smack in your project. **A typical Smack setup may also want to addtional declare dependencies on smack-tcp, smack-extensions and smack-experimental**
+Compared to Smack 4.0, Smack 4.1 provides two artifacts as entry points that you can refer to when including Smack in your project. **A typical Smack setup may also want to additional declare dependencies on smack-tcp, smack-extensions and smack-experimental**
 
 
 Projects that target a JVM supporting Java7
