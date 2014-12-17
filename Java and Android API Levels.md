@@ -10,6 +10,11 @@ Smack currently requires at least the following API levels:
 Potential relevant features of higher API levels
 ================================================
 
+Android API Level 9
+-------------------
+
+- Added TimeUnit.MINUTES, would be useful in `util.Async`.
+
 Android API Level 19
 --------------------
 Branch: `android19`
