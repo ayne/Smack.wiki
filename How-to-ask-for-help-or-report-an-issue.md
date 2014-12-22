@@ -7,4 +7,6 @@ Always include:
 Note that the stacktrace and the element trace may contain sensible information that you may want to obfuscate.
 
 
-Smack is open source and XMPP (RFC 6120, RFC 6121, XEPs) is an open standard. Try to read into the code and the standard to get an idea what could be wrong.
+Smack is open source and XMPP (RFC 6120, RFC 6121, XEPs) is an open standard. Therefore everyone is able to debug and analyze possible issues. If you are not familiar with a Java/Android debugger, then it's now the ideal time to look into that topic. Read the code and the standard, then determine good candidates for breakpoints and use the debugger to find out what's going on.
+
+Ideally, in the end you will either know what you did wrong, or you will have found a bug in Smack which you can report with details in the forums.
