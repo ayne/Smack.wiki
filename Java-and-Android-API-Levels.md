@@ -13,8 +13,8 @@ Potential relevant features of higher API levels
 Android API Level 9
 -------------------
 
-- Added [Normalizer](http://developer.android.com/reference/java/text/Normalizer.html), would be helpfull to e.g. apply Unicode Normalization Form C (NFC) to resourceparts.
-- Added TimeUnit.MINUTES, would be useful in `util.Async`.
+- Adds [Normalizer](http://developer.android.com/reference/java/text/Normalizer.html), would be helpfull to e.g. apply Unicode Normalization Form C (NFC) to resourceparts.
+- Adds TimeUnit.MINUTES, would be useful in `util.Async`.
 
 Android API Level 19
 --------------------
