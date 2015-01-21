@@ -20,7 +20,9 @@ Android API Level 19
 --------------------
 Branch: `android19`
 
-- Added java.lang.AutoCloseable (Java7 feature), needed for try-with-resources. Experiments show that a few LOCs could be saved by using tyr-with-resources and making `PacketCollector implement AutoCloseable` (see `android19` branch)
+Added java.lang.AutoCloseable (Java7 feature), needed for try-with-resources. Experiments show that a few LOCs could be saved by using tyr-with-resources and making `PacketCollector implement AutoCloseable` (see `android19` branch)
+
+Use `java.util.Objects`, especially `Objects.requireNonNull(T o, String message)` seems to be handy in many constructors.
 
 Java 8
 ------
