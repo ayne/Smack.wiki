@@ -33,7 +33,7 @@ Create XMPPWebSocketConnection
 **Difficulty**: hard
 **Tags**: Java, Android, WebSocket, GSOC
 
-BOSH was yesterday, the future is [WebSocket (RFC 7395)](https://www.rfc-editor.org/rfc/rfc7395.txt).
+See [WebSocket (RFC 7395)](https://www.rfc-editor.org/rfc/rfc7395.txt).
 
 
 Improve/Rewrite PubSub and PEP implementation
