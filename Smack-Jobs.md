@@ -35,6 +35,14 @@ Create XMPPWebSocketConnection
 
 See [WebSocket (RFC 7395)](https://www.rfc-editor.org/rfc/rfc7395.txt).
 
+Take care of Smack's BOSH code and jBOSH
+----------------------------------------
+**Difficulty**: hard
+**Tags**: Java, BOSH, GSOC
+
+Smack's BOSH code and the jBOSH library where written ~2009. Development stopped two years later. The code was not written with Android in mind. The aSmack project needed to apply heavy patches to Smack's BOSH code and jBOSH in order to get it running on Android. All patches have now been included into Smack and jBOSH.
+
+The code still has some rough edges. For example jBOSH's unit test's are non-deterministic, they fail occasionally.
 
 Improve/Rewrite PubSub and PEP implementation
 ---------------------------------------------
