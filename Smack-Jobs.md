@@ -44,6 +44,13 @@ Smack's BOSH code and the jBOSH library where written ~2009. Development stopped
 
 The code still has some rough edges. For example jBOSH's unit test's are non-deterministic, they fail occasionally.
 
+Add support for "PKIX over Secure HTTP (POSH)"
+----------------------------------------------
+**Difficulty**: medium
+**Tags**: TLS, Java
+
+Add support for https://datatracker.ietf.org/doc/draft-ietf-xmpp-posh/. See https://igniterealtime.org/issues/browse/SMACK-640
+
 Improve/Rewrite PubSub and PEP implementation
 ---------------------------------------------
 **Difficulty**: hard
