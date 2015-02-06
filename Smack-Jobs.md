@@ -15,6 +15,15 @@ Serverless Messaging is also a often request feature from users using Smack on A
 
 There is already some work done regarding serverless messaging: https://github.com/igniterealtime/Smack/pull/25
 
+Goals include:
+- Use `java.nio` to manage the connections
+- `XMPPConnection` should work as defined in the interface contract
+- `XMPPLLConnection` should manage a set of `XMPPLLStreams`
+- Multiple `XMPPLLConnection`s should be supported (on the same host)
+- Create smack-serverless with an interface for the multi-cast DNS service
+- Create smack-serverless-jmdns, using the latest [JmDNS](http://jmdns.sourceforge.net/)
+- Create smack-serverless-android, using Android's [NsdManager](http://developer.android.com/reference/android/net/nsd/NsdManager.html)
+
 
 Implement Jinge Filetransfer
 ----------------------------
