@@ -8,8 +8,8 @@ Create XMPPLLConnection for Serverless (Link-Local) Messaging (XEP-174)
 **Tags**: Java, Non-blocking IO, Android, GSOC
 
 Since 2009 there exists a patchset the adds link-local messaging support to Smack. Unfortunately the patch design is no longer compatible with recent Smack versions and thorough examination has shown that it needs major rewriting in order to fulfil the requirements for inclusion in the 'master' branch.
-Also Smack's abstraction regarding Connection code, in particular regarding parsing, is not (yet) perfect. It is possible that some code from smack-tcp could be useful for smack-serverless to.
-And since serverless messaging means that every participant needs to establish a (TCP) connection to every other entity it wishes to communicate with, smack-serverless should probably make use of java.nio. Or do you want to create thread for every connection? :)
+Also Smack's abstraction regarding Connection code, in particular regarding parsing, is not (yet) perfect. It is possible that some code from smack-tcp could be useful for smack-serverless too.
+And since serverless messaging means that every participant needs to establish a (TCP) connection to every other entity it wishes to communicate with, smack-serverless should make use of java.nio. Or do you want to create thread for every connection? :)
 
 Serverless Messaging is also a often request feature from users using Smack on Android, so the code has to be Android compatible.
 
