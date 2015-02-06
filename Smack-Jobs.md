@@ -22,7 +22,7 @@ Goals include:
 - Multiple `XMPPLLConnection`s should be supported (on the same host)
 - Create smack-serverless with an interface for the multi-cast DNS service
 - Create smack-serverless-jmdns, using the latest [JmDNS](http://jmdns.sourceforge.net/)
-- Create smack-serverless-android, using Android's [NsdManager](http://developer.android.com/reference/android/net/nsd/NsdManager.html)
+- Create smack-serverless-android, using Android's [NsdManager](http://developer.android.com/reference/android/net/nsd/NsdManager.html), beware of https://code.google.com/p/android/issues/detail?id=35810
 
 
 Implement Jinge Filetransfer
