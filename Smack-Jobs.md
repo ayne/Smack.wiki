@@ -11,7 +11,7 @@ Since 2009 there exists a patchset the adds link-local messaging support to Smac
 Also Smack's abstraction regarding Connection code, in particular regarding parsing, is not (yet) perfect. It is possible that some code from smack-tcp could be useful for smack-serverless to.
 And since serverless messaging means that every participant needs to establish a (TCP) connection to every other entity it wishes to communicate with, smack-serverless should probably make use of java.nio. Or do you want to create thread for every connection? :)
 
-Serverless Messaging is also a often request feature from users using Smack on Android, so the code has to be Android compatible (and this includes jmdns).
+Serverless Messaging is also a often request feature from users using Smack on Android, so the code has to be Android compatible.
 
 There is already some work done regarding serverless messaging: https://github.com/igniterealtime/Smack/pull/25
 
