@@ -79,15 +79,6 @@ Resurrect the integration tests
 
 Smack has had integration tests since the beginning. Sadly the state of the integration tests deteriorated over the time, to a point where they had to be "disabled". Their code still exists in the `integration-test` folder, but is likely not compatible with Smack 4.
 Your task is to resurrect the integration tests with a sane, possible embedded, test environment. For example Apache Camel uses Vysper, a Java based XMPP server, for their integration tests. But other solutions are conceivable. Prosody is an interesting candidate, because it does support Stream Management (XEP-198). An ideal solution would create an smack-integration-test subproject, that defines test cases are performed against an XMPP server.
- 
-Reimplement the vCard parser (Provider)
----------------------------------------
-**Difficulty**: medium
-**Tags**: Parsing, vcard
-
-The vCard parser currently uses a DocumentBuilder to parse the XML.
-The usage of a more complex parser then the normally used XmlPullParser increases the attack surface and has already caused a security vulnerability.
-The vCard code should use the XmlPullParser instead.
 
 Make StreamElements classes and PacketExtensions immutable
 ----------------------------------------------------------
