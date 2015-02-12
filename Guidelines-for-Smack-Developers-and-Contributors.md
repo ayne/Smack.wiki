@@ -23,7 +23,7 @@ Differences will be indicated.
 Indentation
 ------------
 
-4 white spaces should be used as the unit of indentation. Not using tabs has the advantage that the code looks the same on every editor and it avoids mixed indentation with tabs and white spaces.
+Smack uses 4 spaces for indentation. And while some Smack developers prefer tabs over spaces, it's more important to use the same style.
 
 ```java
 /**
