@@ -1,5 +1,5 @@
 This is a list of open Jobs for Smack.
-If you are interested in helping open source development by taking one of these Jobs contact us in #smack (Freenode, IRC).
+If you are interested in helping open source development by taking one of these Jobs then please contact us in #smack (Freenode, IRC) before you start coding. It's important that we discuss the road-map and design of your project.
 Jobs tagged with "GSOC" are potential Google Summer of Code Projects (of course, only if we are accepted).
 
 Create XMPPLLConnection for Serverless Messaging (XEP-174, link-local)
@@ -185,3 +185,9 @@ Implement XEP-0080: User Location
 Implement Packets, Providers and Managers for org.jivesoftware.smackx.geoloc
 
 https://igniterealtime.org/issues/browse/SMACK-610
+
+
+More Jobs
+---------
+
+Have a look at the open issues found in Smack's Bug Tracker JIRA: https://igniterealtime.org/issues/secure/IssueNavigator.jspa?reset=true&mode=hide&jqlQuery=project+%3D+SMACK+AND+resolution+%3D+Unresolved+ORDER+BY+priority+DESC
