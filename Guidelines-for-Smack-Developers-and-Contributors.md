@@ -206,7 +206,7 @@ Smack source contains a code style configuration for eclipse which is based on t
  
 Field initialization
 ---------------------
-Instance variables should be initialized in their declaration if possible. This improves readability of the code and reduces code in the constructor.
+Instance variables should be initialized in their declaration if possible. This improves readability of the code and reduces code in the constructor. You can omit explicitly initializing the value if the default initialization value for that type is the desired one.
  
 Variable names
 --------------
