@@ -1,11 +1,12 @@
 Introduction
 ============
 
-If you are planning on writing patches for Smack to add new features, improve existing features or fix bugs these guidelines should help you create patches that can be reviewed fast by the community and then be applied to the source repository.
+If you are planning on writing patches for Smack to add new features, improve existing features or fix bugs these guidelines should help you create patches that can be reviewed by the community and then be applied to the source repository.
  
 This document covers guidelines about the code style, some code rules you should be aware of, how to test your code and how to create and publish a patch.
  
-Besides the guidelines mentioned here, we recommend to read the excellelt Kernel Guide to submit patches, which can be found at https://www.kernel.org/doc/Documentation/SubmittingPatches
+Besides the guidelines mentioned here, we recommend to read the excellent Kernel Guide to submit patches, which can be found at https://www.kernel.org/doc/Documentation/SubmittingPatches
+
 Always remember the golden rule: **Don't get discouraged.  Re-submit!**
  
 Code Style
@@ -435,7 +436,7 @@ Contributing Code
 Which code to checkout
 ---------------------
 
-Smack is hosted in a git repository. The offical URL of that git repository is: https://github.com/igniterealtime/Smack
+Smack is hosted in a git repository. The official URL of that git repository is: https://github.com/igniterealtime/Smack
  
 In order to clone the repository use:
  
@@ -444,11 +445,13 @@ In order to clone the repository use:
 Providing Patches 
 -----------------
 
-After that you have clones the git repository, create a new branch based on master. Use either the Smack issue key related to your patch, i.e. if your code fixes FOO-123 then name the branch foo123, or choose a meaningful branch name. Small changes and fixes require usually only one commit, but if you are working on a bigger change, it may makes sense to organize your work in multiple commits.
+After you have cloned the git repository, create a new branch based on master. Use either the Smack issue key related to your patch, i.e. if your code fixes FOO-123 then name the branch "foo123", or choose a meaningful branch name (preferred). Small changes and fixes require usually only one commit, but if you are working on a bigger change, it may makes sense to organize your work in multiple commits.
  
 Standard commit best practices apply:
 - Only touch code that you need to change. Commits full of non-semantic (e.g. whitespace) changes are terrible to review
 - Make separate commits for logically separate changes.
+- Git commit messages should follow the 52/70 formatting rule.
+- Don't put the JIRA issue in the commit's subject, i.e. the first line. It just consumes precious chars without a real benefit (e.g. when you look just the commit subject, the issue key tells you nothing).
 - Describe your changes well.
 - Style check your changes.
 - Don't get discouraged.  Re-submit.
@@ -473,7 +476,7 @@ Merging Patches into the master branch
 
 Every commit is up for review at least 2 weeks, where at least one Smack developer will review the commit.
  
-It's up to the project lead to decide what goes when into the master branch, therefore it's the only instance that will merge/rebase code into master. All development work happens in branches, that are named after a JIRA issue.
+It's up to the project lead to decide what goes when into the master branch, therefore it's the only instance that will merge/rebase code into master. All development work happens in branches.
  
 Developing with Eclipse
 =======================
@@ -482,6 +485,6 @@ Gradle is able to create the Smack projects for you with
  
 `gradle eclipse`
  
-Make sure to also activate the provided eclipse code formatter found under `resources/eclipse/smack_formatter.xml`
+Make sure to also activate the provided Eclipse code formatter found under `resources/eclipse/smack_formatter.xml`
  
 Happy coding!
