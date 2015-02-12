@@ -318,18 +318,17 @@ Each file must have a license header stating that the code is under the Apache L
 Packages
 --------
  
-- org.jivesoftware.smack
+*`org.jivesoftware.smack`*
 Contains the core classes of Smack to create connections to XMPP servers, to send and receive Packets.
  
-- org.jivesoftware.smackx
+*`org.jivesoftware.smackx`*
 Contains packages for implementations of the XEP specifications.
-Each extension should have its own subpackage named according to the feature it implements: org.jivesoftware.smackx.<featureName>. If the feature is a XEP and that XEP has an assigned nickname (Usually found in the XEP under "Appendix A, Short Name") then use this short name as featureName. For example code for "XEP-0172: User Nicknames" should go entirely in org.jivesoftware.smackx.nick
-NOTE: There are many classes in this top level package already, please do not add any more!  There are already too many classes in this and other non XEP specific packages that do not belong here.  The accepted practice is to use the package naming convention as follows.  The exception to this would be reusable classes that are not directly related to specific XEP's.
+Each extension should have its own subpackage named according to the feature it implements: org.jivesoftware.smackx.[featureName]. If the feature is a XEP and that XEP has an assigned nickname (Usually found in the XEP under "Appendix A, Short Name") then use this short name as 'featureName'. For example code for "XEP-0172: User Nicknames" should go entirely in org.jivesoftware.smackx.nick
  
-org.jivesoftware.smackx.<featureName>.packet
+org.jivesoftware.smackx.[featureName].packet
 In order to implement a feature it is often required to create subclasses of org.jivesoftware.smack.packet.IQ which should be located in a subpackage of the feature package named "packet".
  
-org.jivesoftware.smackx.<featureName>.provider
+org.jivesoftware.smackx.[featureName].provider
 The classes that parse the XML representation into a Java object are called providers and are subclasses of org.jivesoftware.smack.provider.IQProvider or org.jivesoftware.smack.provider.PacketExtensionProvider. These providers should be located in a subpackage of the feature package named "provider".
  
 Visibility
