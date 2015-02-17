@@ -21,11 +21,19 @@ API Changes
 - XMPPConnection is now an interface. Use either AbstractXMPPConnection or one of its subclasses as static type when declaring the connection
 - SASL authentication was reworked, if you use custom SASL mechanisms then you may have to adopt your code
 - IQ request handler API added. Packet listeners and collectors are no longer able to listen for IQ requests, i.e. IQs of type 'get' or 'set'.
-- StringUtils is no to be found as XmppStringUtils in jxmpp-core (which Smack 4.1 automatically pulls in). The method names changed a bit, e.g. parseName became parseLocalpart and so on.
+- XMPPConnection.addPacketListener is deprecated: use either addAsyncPacketListener or addSyncPacketListener and their remove counterparts
+- StringUtils is now to be found as XmppStringUtils in jxmpp-core (which Smack 4.1 automatically pulls in). The method names changed a bit, e.g. parseName became parseLocalpart and so on.
 - AccountManager is now in smackx, since its specification is no longer part of the XMPP RFC(s), but instead a XEP. Use `find . -type f -name '*.java' |xargs sed -i 's/import org.jivesoftware.smack.AccountManager;/import org.jivesoftware.smackx.iqregister.AccountManager;/'` to change your source code accordingly.
 - MessageListener has been renamed to ChatMessageListener. **Attention:** MessageListener still exists with a different interface contract!
 - ConnectionConfiguration uses the builder pattern
-- FormField.getType became an Enum. Watch out for broken comparisons like `formField.getType().equals("hidden"`)
+- FormField.getType and Form.getType became Enums. Watch out for broken comparisons like `formField.getType().equals("hidden"`)
+- Packet became a deprecated interface. Use the new Stanza class and getStanzaId instead of getPacketID
+- Roster now follows the Manager pattern (use Roster.instanceFor to obtain an instance, no more XMPPConnection.getRoster)
+- ConnectionListener.authenticated adds a new boolean parameter *resumed*
+- XMPPTCPConnection.addStanzaAcknowledgedListener does not throw StreamManagementNotEnabledException anymore - use XMPPTCPConnection.isSmEnabled
+- Use ConnectionConfiguration.Builder.allowEmptyOrNullUsernames if you use SASL EXTERNAL
+- SmackConfiguration.DEBUG_ENABLED became SmackConfiguration.DEBUG
+
  
 Including Smack 4.1
 ===================
