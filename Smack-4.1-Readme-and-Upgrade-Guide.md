@@ -1,9 +1,7 @@
 Smack 4.1 (Current Development Stage: Release Candidate available)
 ============================================
 
-Note: Smack 4.1 is currently only available as beta version.
- 
-Smack 4.1 is the upcoming version of Smack that is currently under development. Release highlights include support for **XEP-198: Stream Management** ([SMACK-333](https://igniterealtime.org/issues/browse/SMACK-333)) and **native support for Android**. Smack 4.1 obsoletes and is the legitimate successor of aSmack.
+Smack 4.1 release highlights include support for **XEP-198: Stream Management** ([SMACK-333](https://igniterealtime.org/issues/browse/SMACK-333)) and **native support for Android**. Smack 4.1 obsoletes and is the legitimate successor of aSmack.
  
 Stream Management (XEP-198)
 ---------------------------
