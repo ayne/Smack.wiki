@@ -1,4 +1,4 @@
-Smack 4.1 (Current Development Stage: Beta)
+Smack 4.1 (Current Development Stage: Release Candidate available)
 ============================================
 
 Note: Smack 4.1 is currently only available as beta version.
