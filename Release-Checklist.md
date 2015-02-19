@@ -1,9 +1,17 @@
 Check that
 - there are no `-SNAPSHOT` dependencies
 - there are no `-alpha`/`-beta` dependencies
-- create a *signed* tag
-- clean the directory (`git clean -x -d -f`)
-- set the version in `version.gradle`
+
+Then 
+
+1. Copy the Changelog from Bamboo
+2. set the version in `version.gradle`
+3. Create the commit: `git ca -m "Smack <version>"`
+4. create a *signed* tag: `git tag -s "<version>"
+
+Then 
+
+clean the directory (`git clean -x -d -f`)
 
 Release with
 
