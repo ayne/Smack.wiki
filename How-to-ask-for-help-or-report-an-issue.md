@@ -1,7 +1,7 @@
 Always include:
 - The Smack version (e.g. obtained via `SmackConfiguration.getVersion()`)
-- The exception and the full stacktrace (if applicable)
-- A trace of the exchanged stream elements between client and server, which can be obtained by setting `SmackConfiguration.DEBUG` to `true`.
+- The exception and the full stacktrace (if applicable). Note that some exceptions, e.g. plain SmackException or ExecutionException, wrap the causing exception. Make sure to take those into consideration.
+- A trace of the exchanged stream elements between client and server, which can be obtained by setting `SmackConfiguration.DEBUG` (`DEBUG_ENABLED` in older Smack versions) to `true`.
 - The **relevant** code parts (please do not post whole source files!)
 
 Note that the stacktrace and the element trace may contain sensible information that you may want to obfuscate. You may also want to take a look at http://www.catb.org/esr/faqs/smart-questions.html and http://www.chiark.greenend.org.uk/~sgtatham/bugs.html before seeking help.
