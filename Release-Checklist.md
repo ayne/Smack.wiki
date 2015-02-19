@@ -17,7 +17,7 @@ Release with
 
 `gradle uploadArchives distributionZip`
 
-then 
+Then 
 
 - Stage and deploy on `oss.sonatype.org`
 - Upload to Ignite Realtime website
