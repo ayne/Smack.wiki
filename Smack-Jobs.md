@@ -184,6 +184,10 @@ Implement XEP-0080: User Location
 
 Implement Packets, Providers and Managers for org.jivesoftware.smackx.geoloc
 
+1. Start with modelling the geloc extension element.
+2. Then implement the provide
+3. Finally the manager
+
 https://igniterealtime.org/issues/browse/SMACK-610
 
 
