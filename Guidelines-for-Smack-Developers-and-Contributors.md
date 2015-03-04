@@ -449,7 +449,7 @@ After you have cloned the git repository, create a new branch based on master. U
 Standard commit best practices apply:
 - Only touch code that you need to change. Commits full of non-semantic (e.g. whitespace) changes are terrible to review
 - Make separate commits for logically separate changes.
-- Git commit messages should follow the 52/70 formatting rule.
+- Git commit messages should follow the 50/72 formatting rule.
 - Don't put the JIRA issue in the commit's subject, i.e. the first line. It just consumes precious chars without a real benefit (e.g. when you look just the commit subject, the issue key tells you nothing).
 - Describe your changes well.
 - Style check your changes.
