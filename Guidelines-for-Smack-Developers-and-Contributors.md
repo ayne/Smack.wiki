@@ -8,6 +8,13 @@ This document covers guidelines about the code style, some code rules you should
 Besides the guidelines mentioned here, we recommend to read the excellent Kernel Guide to submit patches, which can be found at https://www.kernel.org/doc/Documentation/SubmittingPatches
 
 Always remember the golden rule: **Don't get discouraged.  Re-submit!**
+
+Development Quickstart
+======================
+
+Make yourself familiar with Smack. Read and explore `documentation/`. Also generate the current javadoc for the Smack version you are working with by calling `gradle javadocAll`.
+
+If you use eclipse, then `gradle eclipse` will create the project files for every Smack (sub)project and fetch the required dependencies. Just import Smack and all nested subprojects into eclipse after `gradle eclipse` did its job.
  
 Code Style
 ==========
