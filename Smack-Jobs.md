@@ -152,12 +152,6 @@ Change API to use TimeUnit instead of long
 **Tags**: Java
 
 
-Make EntityCapsManager evaluate the server's reported caps node
----------------------------------------------------------------
-**Difficulty**: easy
-**Tags**: Java
-
-
 Create sample Android App
 -------------------------
 **Difficulty**: medium
