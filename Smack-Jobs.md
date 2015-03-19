@@ -72,59 +72,45 @@ Currently PubSub and PEP don't share any code, as they where written indepently 
 But since PEP is a subset of PubSub, it should use Smack's PubSub API ([SMACK-416](https://igniterealtime.org/issues/browse/SMACK-416)).
 
 
-Resurrect the integration tests
+Resurrect integration tests
 -------------------------------
-**Difficulty**: hard
-**Tags**: Java, XMPP Server, Integration Test, GSOC
+**Difficulty**: easy-medium
+**Tags**: Java, XMPP Server, Integration Test
 
-Smack has had integration tests since the beginning. Sadly the state of the integration tests deteriorated over the time, to a point where they had to be "disabled". Their code still exists in the `integration-test` folder, but is likely not compatible with Smack 4.
-Your task is to resurrect the integration tests with a sane, possible embedded, test environment. For example Apache Camel uses Vysper, a Java based XMPP server, for their integration tests. But other solutions are conceivable. Prosody is an interesting candidate, because it does support Stream Management (XEP-198). An ideal solution would create an smack-integration-test subproject, that defines test cases are performed against an XMPP server.
+Smack has had integration tests since the beginning. Sadly the state of the integration tests deteriorated over the time, to a point where they had to be "disabled". Their code still exists in the `integration-test` folders, but is likely not compatible with Smack 4.
+Your task is to move legacy integration tests from the `integration-test` folders, to the new shiny integration test framework: smack-integration-test. See also `documentation/developer/integrationtest.md`.
 
-Make StreamElements classes and PacketExtensions immutable
-----------------------------------------------------------
-**Difficulty**: hard
-**Tags**: Java, Design Patterns, GSOC
+Bundled XMPP service for the integration tests
+----------------------------------------------
+**Difficulty**: medium
+**Tags**: Java, XMPP Server, Integration Test
 
-StreamElement classes and PacketExtensions should be immutable.
-This allows the XML String representation of such to be cached.
-Note that it should be still possible to add/remove PacketExtensions to Packets, which should cause the cache to get invalidated.
-Alternatively: Try to be as immutable as possible.
+Create an embedded test environment. For example Apache Camel uses Vysper, a Java based XMPP server, for their integration tests. But other solutions are conceivable. Prosody is an interesting candidate, because it does support Stream Management (XEP-198).
+The embedded test environment should pull, i.e. download, all requirement components and set them up in an throw away environment, so that it can get deleted after the integration tests where run.
 
-Basically the code would look something like this
+Transform XMPP data classes to follow the guidelines
+----------------------------------------------------
+**Difficulty**: medium
+**Tags**: Java, Design Patterns
 
-```java
-// Open question: impact and implications of using volatile
-private final volatile CharSequence xmlCache;
+Transform XMPP classes to follow https://github.com/igniterealtime/Smack/blob/master/documentation/developer/stanzas.md#general-rules
 
-protected void invalidateCache() {
-    // Open question: Does this optimization, that tries to avoid an unnecessary volatile write by
-    // performing a read first , really improve performance?
-    if (xmlCache != null) {
-        xmlCache = null;
-    }
-}
 
-public CharSequence toXML() {
-   if (xmlCache != null) {
-       return xmlCache;
-   }
-   // Do whatever was done before to create the xml char sequence
-   CharSequence xml = ...
-   xmlCache = xml;
-   return xml;
-}
+Fix unit tests
+--------------
+**Difficulty**: medium
+**Tags**: Java, Unit Test
 
-public setFoo(Foo foo) {
-    invalidateCache();
-    this.foo = foo;
-}
-```
+There are some unit test (mostly in the file transfer related unit test code), that are not sound synchronized (e.g. they use Thread.sleep(X) to "wait" for something to happen). This causes those tests to randomly fail, e.g. when Travis-CI is busy. Find and fix those tests.
 
-While the task looks easy at first, there are a bunch of open questions that need to be answered by doing some research and evaluation. Those include:
-- volatile or not?
-- if volatile, best handling?
-- how to avoid changing the instance without invalidating the cache? (perfect solution: builder pattern, but maybe to much effort)
-- how to ensure that changing the instance invalidates the cache? (e.g. by using unit tests with reflection?)
+
+Increase the unit test coverage
+-------------------------------
+**Difficulty**: medium
+**Tags**: Java, Unit Test
+
+Increase the unit test coverage as reported by `gradle jacocoRootReport` in `build/reports/jacoco` by writing *good* (!) unit tests.
+
 
 Check for changelog entry and snapshot dependencies
 ---------------------------------------------------
