@@ -95,7 +95,6 @@ Transform XMPP data classes to follow the guidelines
 
 Transform XMPP classes to follow https://github.com/igniterealtime/Smack/blob/master/documentation/developer/stanzas.md#general-rules
 
-
 Fix unit tests
 --------------
 **Difficulty**: medium
@@ -103,14 +102,12 @@ Fix unit tests
 
 There are some unit test (mostly in the file transfer related unit test code), that are not sound synchronized (e.g. they use Thread.sleep(X) to "wait" for something to happen). This causes those tests to randomly fail, e.g. when Travis-CI is busy. Find and fix those tests.
 
-
 Increase the unit test coverage
 -------------------------------
 **Difficulty**: medium
 **Tags**: Java, Unit Test
 
 Increase the unit test coverage as reported by `gradle jacocoRootReport` in `build/reports/jacoco` by writing *good* (!) unit tests.
-
 
 Check for changelog entry and snapshot dependencies
 ---------------------------------------------------
@@ -122,7 +119,6 @@ This should help prevent releases without a changelog entry.
 Furthermore release builds should not have dependencies on alpha, beta, snapshot, etc. artifacts.
 Maybe Gradle's [Component Selection Rules](http://www.gradle.org/docs/2.2/release-notes#component-selection-rules) can be used for that.
 
-
 Improve SmackDebugger
 ------------------------------------------------
 **Difficulty**: medium
@@ -131,12 +127,10 @@ Improve SmackDebugger
 The SmackDebugger interface consists of many unused legacy methods, that should get removed.
 The overall process how a debugger is hooked into a XMPP connection could be possible simplified.
 
-
 Change API to use TimeUnit instead of long
 ------------------------------------------
 **Difficulty**: easy
 **Tags**: Java
-
 
 Create sample Android App
 -------------------------
@@ -146,7 +140,6 @@ Create sample Android App
 Smack 4.1 runs native on Android.
 Create a sample Android App to show how Smack can be used on Android.
 
-
 Create minimal libidn alternative
 ---------------------------------
 **Difficulty**: medium
@@ -155,21 +148,6 @@ Create minimal libidn alternative
 libidn provides XMPP profile for stringprep and nameprep.
 But sadly its usage of `Arrays.binarySearch()` make it not suitable for Android API < 9.
 Provide a XMPP focused alternative to libidn that runs on Android 8 (Smacks minimal Android API level).
-
-
-Implement XEP-0080: User Location
----------------------------------
-**Difficulty**: easy
-**Tags**: Java, Android
-
-Implement Packets, Providers and Managers for org.jivesoftware.smackx.geoloc
-
-1. Start with modelling the geloc extension element.
-2. Then implement the provide
-3. Finally the manager
-
-https://igniterealtime.org/issues/browse/SMACK-610
-
 
 More Jobs
 ---------
