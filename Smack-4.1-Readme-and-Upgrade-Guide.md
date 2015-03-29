@@ -1,5 +1,5 @@
-Smack 4.1 (Current Development Stage: Release Candidate available)
-============================================
+Smack 4.1 Readme and Upgrade Guide
+==================================
 
 Smack 4.1 release highlights include support for **XEP-198: Stream Management** ([SMACK-333](https://igniterealtime.org/issues/browse/SMACK-333)) and **native support for Android**. Smack 4.1 obsoletes and is the legitimate successor of aSmack.
  
@@ -15,6 +15,8 @@ More about XEP-198
  
 API Changes
 -----------
+
+**Warning:** This list may not be complete
 
 - XMPPConnection is now an interface. Use either AbstractXMPPConnection or one of its subclasses as static type when declaring the connection
 - SASL authentication was reworked, if you use custom SASL mechanisms then you may have to adopt your code
