@@ -7,7 +7,7 @@ Then
 1. Copy the Changelog from Bamboo
 2. set the version in `version.gradle`
 3. Create the commit: `git ca -m "Smack <version>"`
-4. create a *signed* tag: `git tag -s "<version>"
+4. create a *signed* tag: `git tag -s <version>`
 
 Then 
 
