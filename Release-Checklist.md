@@ -15,7 +15,7 @@ clean the directory (`git clean -x -d -f`)
 
 Release with
 
-`gradle uploadArchives distributionZip`
+`gradle eclipse uploadArchives distributionZip`
 
 Then 
 
