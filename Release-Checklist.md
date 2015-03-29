@@ -19,6 +19,7 @@ Release with
 
 Then 
 
+- Push branches and release tag
 - Stage and deploy on `oss.sonatype.org`
 - Upload to Ignite Realtime website
 - Post release announcement
