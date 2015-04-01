@@ -12,11 +12,13 @@ Open Questions
 Challenges
 ==========
 
-- join() works by sending a Presence to the MUC JID. If the MUC does not exist/is down, this presence will never be responded to. If the MUC does exist, the time to response varies depending on S2S, the MUC size and the laggyness of the (mobile) client connection.
+Join non-existent/unavailable MUCs
+----------------------------------
+
+join() works by sending a Presence to the MUC JID. If the MUC does not exist/is down, this presence will never be responded to. If the MUC does exist, the time to response varies depending on S2S, the MUC size and the laggyness of the (mobile) client connection.
 
 
-Possible Approach: Query Before Join
-------------------------------------
+### Possible Approach: Query Before Join
 
 We could query the MUC JID using disco#info before joining, so that we can determine if it is a MUC and if the server does respond. After that, we could significantly increase the timeout or make the join handler completely asynchronous.
 
