@@ -102,12 +102,18 @@ Projects that target Android
 
 ### With Gradle
 
+in `build.gradle` file for module
 ```groovy
 repositories {
-  maven {
-    url 'https://oss.sonatype.org/content/repositories/snapshots'
-  }
-  mavenCentral()
+  jcenter()
+}
+```
+or in top level `build.gradle`
+```groovy
+allprojects {
+    repositories {
+        jcenter()
+    }
 }
 ```
 
