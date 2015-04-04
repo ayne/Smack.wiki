@@ -56,6 +56,13 @@ Smack's BOSH code and the jBOSH library where written ~2009. Development stopped
 
 The code still has some rough edges. For example jBOSH's unit test's are non-deterministic, they fail occasionally.
 
+Fix javadoc doclint warnings
+----------------------------
+**Difficulty**: easy-medium
+**Tags**: javadoc
+
+Java8's javadoc doclint feature produces some warnings when run on Smack. Those should get fixed.
+
 Add support for "PKIX over Secure HTTP (POSH)"
 ----------------------------------------------
 **Difficulty**: medium
