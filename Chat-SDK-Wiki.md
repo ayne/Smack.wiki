@@ -1,4 +1,8 @@
-# Step 1 Connect to the XMPP Server
+## Step 0 Declaring Chat SDK as dependency
+
+`compile 'com.voyagerinnovation.chat:chat-sdk:1.0.0'`
+
+## Step 1 Connect to the XMPP Server
 Step 1.1: Bind your base activity to ChatService
 
 ```java
@@ -37,7 +41,7 @@ private ServiceConnection mServiceConnection = new ServiceConnection() {
 
 In the example above, you may use ChatService's **isConnected()** to check if you are currently connected to the server. **Note that being connected doesn't mean your'e already authenticated.** 
 
-#Step 2. Authenticate by Logging in to the Server. 
+##Step 2. Authenticate by Logging in to the Server. 
 
 Step 2.1 Implement ChatReceivedListener
 
@@ -83,7 +87,7 @@ Step 2.2. Login at onConnected() and be notified about authentication status at 
 
 ```
 
-# Babble Messages
+## Babble Messages
 
 On top of the default messages supported by XMPP, Babble supports vgc, secret, secret_chat, secret_vgc, and info. Below is the full list of messages supported by Babble and their corresponding description:
 
@@ -145,7 +149,7 @@ On top of the default messages supported by XMPP, Babble supports vgc, secret, s
 
 ```
 
-# Step 3 Send Messages
+## Step 3 Send Messages
 
 ### P2PMessageManager
 
@@ -161,5 +165,4 @@ Use VGCMessageManager to send messages in a private group: type vgc, secret_vgc,
 ### MUCMessageManager
 
 Use MUCMessageManager to send messages in a public chatroom: type groupchat, and to join a chatroom and query chatroom info
-
 
