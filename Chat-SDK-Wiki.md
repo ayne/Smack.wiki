@@ -149,17 +149,17 @@ On top of the default messages supported by XMPP, Babble supports vgc, secret, s
 
 ### P2PMessageManager
 
-Use P2PMessageManager to send messages of type chat, secret, and secret_chat.
+Use P2PMessageManager to send messages of type chat, secret, and secret_chat. Read this for full documentation [P2PMessageManager Javadoc](https://github.com/ayne/Smack/wiki/P2PMessageManager-Java-Doc)
 
 
 
 ### VGCMessageManager
 
-Use VGCMessageManager to send messages in a private group: type vgc, secret_vgc.
+Use VGCMessageManager to send messages in a private group: type vgc, secret_vgc, and to create private group, edit group's name, edit group members.
 
 
 ### MUCMessageManager
 
-Use MUCMessageManager to send messages in a public chatroom: type groupchat.
+Use MUCMessageManager to send messages in a public chatroom: type groupchat, and to join a chatroom and query chatroom info
 
 
