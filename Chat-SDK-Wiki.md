@@ -1,7 +1,7 @@
 Welcome to the Smack wiki!
 
-# Connecting to Chat Service
-Step 1: Bind your base activity to ChatService
+# Step 1 Connect to the XMPP Server
+Step 1.1: Bind your base activity to ChatService
 
 ```java
 
@@ -16,7 +16,8 @@ private ChatService chatService;
 
 ```
 
-Step 2: Establish XMPP connection
+Step 1.2: Establish XMPP connection
+Connect to the XMPP server using ChatService's **connect()** method.
 
 ```java
 private ServiceConnection mServiceConnection = new ServiceConnection() {
@@ -38,19 +39,27 @@ private ServiceConnection mServiceConnection = new ServiceConnection() {
 
 In the example above, you may use ChatService's **isConnected()** to check if you are currently connected to the server. **Note that being connected doesn't mean your'e already authenticated.** 
 
-#Implementing ChatReceivedListener
+#Step 2. Authenticate by Logging in to the Server. 
+
+Step 2.1 Implement ChatReceivedListener
 
 To be able to authenticate and receive messages, you need to create a BroadcastReceiver that implements the ChatReceivedListener interface class, which provides callbacks to important events like onConnected(), onAuthenticated(), onP2PMessage().
 
-1. Login at onConnected() and be notified either at onAuthenticated() or onAuthenticationFailed()
 ``` java
 public class BabbleChatReceivedListener implements ChatReceivedListener {
-
     private ChatService chatService;
 
     public BabbleChatReceivedListener(ChatService chatService) {
         this.chatService= chatService;
     }
+//override required methods.
+...
+}
+```
+
+Step 2.2. Login at onConnected() and be notified about authentication status at onAuthenticated() or at onAuthenticationFailed()
+``` java
+
     @Override
     public void onConnected(XMPPConnection xmppConnection) {
         //Once connected, you must start authenticating.
@@ -72,10 +81,68 @@ public class BabbleChatReceivedListener implements ChatReceivedListener {
     public void onAuthenticationFailed() {
    //Failed authentication
    }
-
-
 ...
-}
 
 ```
 
+# Babble Messages
+
+On top of the default messages supported by XMPP, Babble supports vgc, secret, secret_chat, secret_vgc, and info. Below is the full list of messages supported by Babble and their corresponding description:
+
+```java
+  /**
+     * Represents the type of a message.
+     */
+    public enum Type {
+
+        /**
+         * (Default) a normal text message used in email like interface.
+         */
+        normal,
+
+        /**
+         * Typically short text message used in line-by-line chat interfaces.
+         */
+        chat,
+
+        /**
+         * Chat message sent to a groupchat server for group chats.
+         */
+        groupchat,
+
+        /**
+         * Text message to be displayed in scrolling marquee displays.
+         */
+        headline,
+
+        /**
+         * indicates a messaging error.
+         */
+        error,
+
+        /**
+         * Typically short text message used in line-by-line chat interfaces with nickname such that sender will be anonymous.
+         */
+        secret_chat,
+
+        /**
+         * indicates a voyager group chat.
+         */
+        vgc,
+
+        /**
+         * indicates a voyager group chat with nickname such that message will be anonymous.
+         */
+        secret_vgc,
+
+        /**
+         * indicates a voyager secret message.
+         */
+        secret,
+
+        /**
+         * indicates a contact has upgraded to SSO which will trigger update jid of contact
+         */
+        info;
+
+```
