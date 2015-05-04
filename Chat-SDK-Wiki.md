@@ -155,7 +155,7 @@ Use P2PMessageManager to send messages of type chat, secret, and secret_chat. Re
 
 ### VGCMessageManager
 
-Use VGCMessageManager to send messages in a private group: type vgc, secret_vgc, and to create private group, edit group's name, edit group members.
+Use VGCMessageManager to send messages in a private group: type vgc, secret_vgc, and to create private group, edit group's name, edit group members. Read this for full documentation [VGCMessageManager Javadoc](https://github.com/ayne/Smack/wiki/VGCMessageManager-Javadoc)
 
 
 ### MUCMessageManager
