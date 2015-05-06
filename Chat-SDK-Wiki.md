@@ -45,7 +45,7 @@ In the example above, you may use ChatService's **isConnected()** to check if yo
 
 Step 2.1 Implement ChatReceivedListener
 
-To be able to authenticate and receive messages, you need to create a BroadcastReceiver that implements the ChatReceivedListener interface class, which provides callbacks to important events like onConnected(), onAuthenticated(), onP2PMessage().
+To be able to authenticate and receive messages, you need to create a listener class that implements the ChatReceivedListener interface class, which provides callbacks to important events like onConnected(), onAuthenticated(), onP2PMessage().
 
 ``` java
 public class BabbleChatReceivedListener implements ChatReceivedListener {
