@@ -59,7 +59,21 @@ public class BabbleChatReceivedListener implements ChatReceivedListener {
 }
 ```
 
-Step 2.2. Login at onConnected() and be notified about authentication status at onAuthenticated() or at onAuthenticationFailed()
+Step 2.2 Set your ChatReceivedListener as your service's **setOnChatReceivedListener()**
+
+```java
+@Override
+        public void onServiceConnected(ComponentName name, IBinder service) {
+            chatService = ((ChatService.LocalBinder) service).getService();
+            BabbleChatReceivedListener chatListener = new BabbleChatReceivedListener(chatService);
+            chatService.setOnChatReceivedListener(chatListener);
+            if (!chatService.isConnected()) {
+                chatService.connect();
+            }
+        }
+```
+
+Step 2.3. Login at onConnected() and be notified about authentication status at onAuthenticated() or at onAuthenticationFailed()
 ``` java
 
     @Override
@@ -165,4 +179,3 @@ Use VGCMessageManager to send messages in a private group: type vgc, secret_vgc,
 ### MUCMessageManager
 
 Use MUCMessageManager to send messages in a public chatroom: type groupchat, and to join a chatroom and query chatroom info
-
